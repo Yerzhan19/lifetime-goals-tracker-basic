@@ -71,10 +71,10 @@ npm run preview  # serve the production build locally
 The workflow downloads the commit tarball instead of using `actions/checkout`, because that
 action does not yet support repositories using the SHA-256 object format (actions/checkout#1843).
 
-**One-time manual step:** GitHub Pages must be enabled by a repository admin. The default
-`GITHUB_TOKEN` cannot create the Pages site (`Resource not accessible by integration`). Open
-**Settings → Pages**, set **Source** to **GitHub Actions**, then re-run the workflow. The workflow
-checks for this and fails with an explicit instruction until it is done.
+**One-time manual step:** GitHub Pages must use the **GitHub Actions** source, not
+“Deploy from a branch”. Branch mode serves the raw Vite source and produces a blank app. Open
+**Settings → Pages**, change **Source** to **GitHub Actions**, and save. The deploy workflow then
+publishes the built `dist` output.
 
 ## Limitations
 
