@@ -70,8 +70,10 @@ npm run preview  # serve the production build locally
 
 The workflow downloads the commit tarball instead of using `actions/checkout`, because that
 action does not yet support repositories using the SHA-256 object format (actions/checkout#1843).
-If Pages is not enabled yet, the workflow's `configure-pages` step attempts to enable it; if the
-token is not allowed to do that, set the source manually as described above and re-run the job.
+If Pages is not enabled yet, the workflow's `configure-pages` step attempts to enable it; that
+attempt fails with the default token (`Resource not accessible by integration`). Pages must be
+enabled once by a repository admin under **Settings → Pages → Source: GitHub Actions**. After
+that, the next push deploys successfully.
 
 ## Limitations
 
