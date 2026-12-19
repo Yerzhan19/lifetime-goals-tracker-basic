@@ -68,6 +68,11 @@ npm run preview  # serve the production build locally
 4. The included workflow (`.github/workflows/deploy.yml`) builds and deploys on every push to
    `main`.
 
+The workflow downloads the commit tarball instead of using `actions/checkout`, because that
+action does not yet support repositories using the SHA-256 object format (actions/checkout#1843).
+If Pages is not enabled yet, the workflow's `configure-pages` step attempts to enable it; if the
+token is not allowed to do that, set the source manually as described above and re-run the job.
+
 ## Limitations
 
 - Data belongs to one browser profile; cross-device use requires encrypted export/import.

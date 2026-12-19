@@ -18,8 +18,12 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      # actions/checkout does not support SHA-256 repositories yet
+      # (actions/checkout#1843), so download the exact commit as a tarball.
+      - name: Download source
+        run: |
+          curl -fsSL "https://codeload.github.com/${GITHUB_REPOSITORY}/tar.gz/${GITHUB_SHA}" \
+            | tar -xz --strip-components=1
 
       - name: Set up Node
         uses: actions/setup-node@v4
